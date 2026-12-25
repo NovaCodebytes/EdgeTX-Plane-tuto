@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide complet avion RC · TX15 / EdgeTX</title>
+<style>
+:root{--ink:#172b3b;--muted:#526674;--blue:#126887;--paper:#fff;--bg:#edf3f5;--line:#d5e1e6;--warn:#79500b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#102e41;color:#fff;padding:44px max(5vw,24px) 40px}header .inner{max-width:1180px;margin:auto}.eyebrow{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#8ed8eb}h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;margin:12px 0}header p{max-width:740px;color:#d4e5ed;margin:0}h2,h3{line-height:1.25}h2{font-size:1.55rem;margin:0 0 15px}h3{font-size:1.13rem;margin:22px 0 8px}p{margin:9px 0}a{color:var(--blue)}.layout{max-width:1230px;margin:26px auto;display:grid;grid-template-columns:255px minmax(0,1fr);gap:24px;padding:0 20px;align-items:start}
+nav,section{background:var(--paper);border:1px solid var(--line);border-radius:14px}nav{padding:18px;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}nav strong{display:block;margin-bottom:8px}nav a{display:block;text-decoration:none;padding:5px 7px;border-radius:6px;font-size:.88rem;line-height:1.45}nav a:hover,nav a:focus{background:#e5f1f5}main{min-width:0}section{padding:clamp(18px,3vw,30px);margin-bottom:18px;scroll-margin-top:14px}.num{display:block;color:var(--blue);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;margin-bottom:6px}
+aside,.note{background:#e8f4f8;border-left:4px solid var(--blue);border-radius:7px;padding:12px 16px;margin:16px 0}.warn{background:#fff3dc;border-color:#c08320;color:var(--warn)}table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.94rem}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#eaf1f4;font-weight:700}tr:last-child td{border-bottom:0}.tablewrap{overflow-x:auto}code{background:#eaf0f3;border-radius:4px;padding:1px 5px;font: .94em ui-monospace,monospace}li{margin:4px 0}ol,ul{padding-left:24px}.flow{padding:14px;background:#102e41;color:#fff;border-radius:8px;text-align:center;font-weight:650}.tag{display:inline-block;background:#d9eef4;color:#154b60;border-radius:20px;padding:2px 10px;font-size:.82rem;font-weight:700}.check{display:flex;align-items:flex-start;gap:10px;padding:5px 0}.check input{margin-top:7px;accent-color:var(--blue);width:17px;height:17px;flex-shrink:0}button{border:1px solid var(--line);background:white;color:var(--blue);border-radius:8px;padding:8px 13px;cursor:pointer;font:inherit}footer{text-align:center;color:var(--muted);padding:12px 20px 30px;font-size:.85rem}
+@media(max-width:800px){.layout{display:block;padding:0 12px;margin:14px auto}nav{position:static;max-height:none;margin-bottom:14px}nav .links{columns:2}nav a{break-inside:avoid}header{padding:30px 20px}}
+@media print{body{background:white;font-size:10pt}header{background:white;color:#172b3b;padding:12px 0}header p,.eyebrow{color:#172b3b}.layout{display:block;margin:0;padding:0}nav,button,footer{display:none}section{border:0;border-bottom:1px solid #bbb;border-radius:0;padding:12px 0;break-inside:auto}h2,h3{break-after:avoid}tr,aside,.note{break-inside:avoid}a{color:inherit} @page{margin:16mm}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="eyebrow">Guide pratique · RadioMaster TX15</div><h1>Configurer un avion RC avec EdgeTX</h1><p>De la création du modèle aux vérifications avant vol, avec coupure moteur sur SE et préarmement sur SF.</p></div></header>
+<div class="layout">
+<nav aria-label="Sommaire"><strong>Sommaire</strong><div class="links" id="toc"></div><p><button onclick="window.print()">Imprimer / PDF</button></p></nav>
+<main>
+<section id="c1"><span class="num">Cours 01</span><h2>Comprendre EdgeTX</h2>
+<p>Ce guide prend l’exemple d’un avion électrique classique avec ailerons, profondeur, dérive et variateur directement commandé par la voie des gaz. Les réglages dépendent du récepteur et du montage de ton avion.</p>
+<div class="flow">Manches → Inputs → Mixes → Outputs → Récepteur → Servos / variateur</div>
+<div class="tablewrap"><table><tr><th>Menu</th><th>À quoi il sert</th></tr>
+<tr><td>Model Setup</td><td>Réglages généraux du modèle et liaison radio</td></tr>
+<tr><td>Inputs</td><td>Réponse des manches, expo et rates</td></tr>
+<tr><td>Mixes</td><td>Association des commandes aux voies</td></tr>
+<tr><td>Outputs</td><td>Sens, centrage et limites des sorties</td></tr>
+<tr><td>Logical Switches</td><td>Conditions et interrupteurs virtuels</td></tr>
+<tr><td>Special Functions</td><td>Coupure des gaz et sons</td></tr>
+<tr><td>Telemetry</td><td>Informations reçues de l’avion</td></tr></table></div>
+<aside class="warn"><b>Sécurité.</b> Retire l’hélice avant toute configuration électrique ou essai moteur. Garde les gaz au minimum et la coupure active au branchement de la batterie.</aside></section>
+
+<section id="c2"><span class="num">Cours 02</span><h2>Créer le modèle</h2>
+<ol><li>Allume la TX15 et ouvre la gestion des modèles.</li><li>Crée un modèle et choisis un avion classique si un assistant est proposé.</li><li>Nomme-le, par exemple <code>AVION 1</code>.</li><li>Ouvre Model Setup et vérifie le mode des manches.</li></ol>
+<p>En Mode 2, le manche gauche commande les gaz verticalement et la dérive horizontalement. Le manche droit commande la profondeur verticalement et les ailerons horizontalement. Vérifie ton mode réel dans les paramètres radio.</p></section>
+
+<section id="c3"><span class="num">Cours 03</span><h2>Organiser les voies et le câblage</h2>
+<p>Exemple de plan de voies pour un récepteur à sorties PWM. Adapte-le aux prises et au protocole de ton matériel.</p>
+<table><tr><th>Voie</th><th>Fonction</th></tr><tr><td>CH1</td><td>Ailerons ou premier aileron</td></tr><tr><td>CH2</td><td>Profondeur</td></tr><tr><td>CH3</td><td>Gaz / variateur ESC</td></tr><tr><td>CH4</td><td>Dérive</td></tr><tr><td>CH5</td><td>Auxiliaire selon le protocole</td></tr><tr><td>CH6</td><td>Deuxième aileron si séparé</td></tr><tr><td>CH7</td><td>Volets, si présents</td></tr><tr><td>CH8</td><td>Train, si présent</td></tr></table>
+<p>Un câble en Y peut relier deux servos d’ailerons à une seule sortie si leurs sens mécaniques conviennent. Deux voies séparées permettent de régler chaque servo indépendamment. Vérifie la polarité des connecteurs et l’alimentation du récepteur selon les notices.</p></section>
+
+<section id="c4"><span class="num">Cours 04</span><h2>Configurer les Inputs</h2>
+<p>Dans <b>Model → Inputs</b>, vérifie ou crée les entrées suivantes. Les numéros peuvent varier selon l’ordre de voies choisi.</p>
+<table><tr><th>Entrée</th><th>Source</th><th>Weight</th></tr><tr><td>I Ail</td><td>Ail</td><td>100</td></tr><tr><td>I Ele</td><td>Ele</td><td>100</td></tr><tr><td>I Thr</td><td>Thr</td><td>100</td></tr><tr><td>I Rud</td><td>Rud</td><td>100</td></tr></table>
+<p>Weight règle l’amplitude de l’entrée. Commence à 100 % et ajuste les gouvernes d’après la notice de l’avion. Laisse les gaz à 100 % pour conserver toute la plage normale.</p></section>
+
+<section id="c5"><span class="num">Cours 05</span><h2>Configurer les Mixes</h2>
+<p>Dans <b>Model → Mixes</b>, associe chaque entrée à sa voie.</p>
+<table><tr><th>Channel</th><th>Source</th><th>Weight</th></tr><tr><td>CH1</td><td>I Ail</td><td>100</td></tr><tr><td>CH2</td><td>I Ele</td><td>100</td></tr><tr><td>CH3</td><td>I Thr</td><td>100</td></tr><tr><td>CH4</td><td>I Rud</td><td>100</td></tr><tr><td>CH6 (option)</td><td>I Ail</td><td>100</td></tr></table>
+<p>Sur le moniteur des voies, déplace chaque manche et vérifie que seules les voies prévues bougent. Pour deux ailerons séparés, ajuste ensuite le sens des servos dans Outputs.</p></section>
+
+<section id="c6"><span class="num">Cours 06</span><h2>Associer le récepteur</h2>
+<ol><li>Ouvre <b>Model Setup → RF Modules</b>.</li><li>Active le module compatible avec ton récepteur.</li><li>Effectue l’association selon la procédure du fabricant.</li><li>Vérifie la connexion et les sorties physiques du récepteur.</li></ol>
+<p>Avec ELRS, utilise le module ExpressLRS et son script de configuration si nécessaire. Certains modes utilisent CH5 pour l’état d’armement radio. Vérifie le mode avant de réaffecter cette voie. Le réglage de coupure de ce guide agit sur les gaz et ne configure pas à lui seul CH5.</p>
+<p><a href="https://www.expresslrs.org/quick-start/transmitters/tx-prep/">Guide officiel ExpressLRS</a></p></section>
+
+<section id="c7"><span class="num">Cours 07</span><h2>Inverser et centrer les servos</h2>
+<p>Dans <b>Model → Outputs</b>, sélectionne la voie puis Edit. Direction inverse le sens de sortie, Subtrim ajuste légèrement le neutre, Min et Max limitent la course.</p>
+<ol><li>Centre les manches et les trims.</li><li>Centre mécaniquement les palonniers et les gouvernes.</li><li>Utilise Subtrim pour les petites corrections.</li><li>Vérifie le sens de chaque gouverne et inverse la sortie concernée si nécessaire.</li></ol>
+<table><tr><th>Commande</th><th>Mouvement attendu, avion classique</th></tr><tr><td>Aileron à droite</td><td>Aileron droit monte, gauche descend</td></tr><tr><td>Aileron à gauche</td><td>Aileron gauche monte, droit descend</td></tr><tr><td>Profondeur tirée</td><td>Profondeur monte</td></tr><tr><td>Profondeur poussée</td><td>Profondeur descend</td></tr><tr><td>Dérive à droite / gauche</td><td>Dérive à droite / gauche</td></tr></table>
+<p>Observe l’avion depuis l’arrière. Vérifie l’absence de contrainte sur les servos en fin de course.</p></section>
+
+<section id="c8"><span class="num">Cours 08</span><h2>Régler les débattements</h2>
+<p>Le débattement est la course d’une gouverne. Consulte la notice de l’avion pour les valeurs en millimètres ou degrés.</p>
+<p>Dans Outputs, les limites Min et Max définissent la course finale. Les valeurs −100 et +100 sont un point de départ courant pour les sorties, sans garantir le débattement mécanique adapté.</p>
+<p>Réduis les limites si nécessaire, vérifie les deux sens et contrôle qu’aucun servo ne force. Ajuste aussi la géométrie des tringleries si nécessaire.</p></section>
+
+<section id="c9"><span class="num">Cours 09</span><h2>Low / Medium / High Rate</h2>
+<p>Les rates permettent de choisir plusieurs amplitudes avec un interrupteur. Exemple sur SC, si cet interrupteur est libre.</p>
+<table><tr><th>Source</th><th>Weight</th><th>Switch</th></tr><tr><td>Ail</td><td>60</td><td>SC↑</td></tr><tr><td>Ail</td><td>80</td><td>SC–</td></tr><tr><td>Ail</td><td>100</td><td>SC↓</td></tr></table>
+<p>Dans Inputs, crée trois lignes pour la même entrée avec ces conditions. Vérifie qu’une seule ligne est active à la fois. Répète pour profondeur et dérive si souhaité. Ces valeurs sont des exemples à adapter à la notice.</p></section>
+
+<section id="c10"><span class="num">Cours 10</span><h2>Ajouter de l’expo</h2>
+<p>L’expo adoucit la réponse près du centre. Dans Inputs, édite une ligne, choisis Curve → Expo et vérifie la courbe affichée.</p>
+<table><tr><th>Commande</th><th>Exemple d’expo</th></tr><tr><td>Ailerons</td><td>25 %</td></tr><tr><td>Profondeur</td><td>25 %</td></tr><tr><td>Dérive</td><td>20 %</td></tr><tr><td>Gaz</td><td>0 %</td></tr></table>
+<p>Ce sont des exemples. Vérifie qu’une expo positive donne bien une pente plus douce au centre dans la courbe affichée.</p></section>
+
+<section id="c11"><span class="num">Cours 11</span><h2>Coupure moteur sur SE</h2>
+<p>Pour commencer avec une coupure simple, ouvre <b>Model → Special Functions</b> et ajoute une ligne.</p>
+<table><tr><th>Champ</th><th>Réglage</th></tr><tr><td>Switch</td><td>SE↑</td></tr><tr><td>Function</td><td>Override</td></tr><tr><td>Channel</td><td>CH3, si c’est la voie des gaz</td></tr><tr><td>Value</td><td>−100</td></tr><tr><td>Enable</td><td>Activé</td></tr></table>
+<p>SE↑ force les gaz à −100. SE↓ rend la commande au manche. Vérifie sans hélice que −100 correspond réellement à l’arrêt du variateur. La coupure mémorisée du cours suivant remplace cette ligne.</p></section>
+
+<section id="c12"><span class="num">Cours 12</span><h2>Préarmement mémorisé sur SF</h2>
+<p>Dans <b>Logical Switches</b>, crée les deux conditions suivantes.</p>
+<table><tr><th>Champ</th><th>L01</th><th>L02</th></tr><tr><td>Function</td><td>AND</td><td>Stky</td></tr><tr><td>V1</td><td>SF↓</td><td>L01</td></tr><tr><td>V2</td><td>SE↓</td><td>SE↑</td></tr><tr><td>Persistence</td><td>—</td><td>OFF</td></tr></table>
+<p>L01 devient actif avec SF↓ et SE↓. L02 garde l’autorisation jusqu’au retour de SE↑. Avec un SF à position fixe, remets SF↑ après chaque impulsion et avant le cycle suivant.</p>
+<h3>Remplacer la coupure simple</h3>
+<p>Dans Special Functions, modifie la ligne Override existante.</p>
+<table><tr><th>Switch</th><th>Function</th><th>Channel</th><th>Value</th><th>Enable</th></tr><tr><td>!L02</td><td>Override</td><td>CH3*</td><td>−100</td><td>Activé</td></tr></table>
+<p><small>* Utilise la voie réelle des gaz. Le signe ! inverse la condition. Pour sélectionner l’inverse, édite le champ Switch et fais un appui long sur ENT sur L02, selon la version d’EdgeTX.</small></p>
+<h3>Ordre d’utilisation</h3>
+<ol><li>SE↑, SF↑ et gaz au minimum.</li><li>SE↓ : attente du préarmement.</li><li>SF↓ puis SF↑ : autorisation des gaz mémorisée.</li><li>SE↑ : coupure et réinitialisation.</li></ol>
+<aside class="warn">Teste chaque transition sans hélice, y compris au démarrage et après changement de modèle. N’actionne pas SF si les gaz sont élevés. Si SF reste en bas, remettre SE↓ peut autoriser les gaz immédiatement.</aside>
+</section>
+
+<section id="c13"><span class="num">Cours 13</span><h2>Sons à l’armement et à la coupure</h2>
+<p>Dans Special Functions, conserve Override et ajoute deux lignes.</p>
+<table><tr><th>Switch</th><th>Function</th><th>Value</th><th>Repeat</th></tr><tr><td>L02</td><td>Play Track</td><td>Fichier d’armement disponible</td><td>!1x</td></tr><tr><td>!L02</td><td>Play Track</td><td>Fichier de désarmement disponible</td><td>!1x</td></tr></table>
+<p>Coche Enable sur les deux lignes. !1x joue une fois à l’activation et évite la lecture au démarrage si la condition est déjà active. Pour de simples bips, utilise Play Sound avec Beep1 et Beep2.</p>
+<p>Le son indique l’autorisation des gaz sur la radio. Il ne confirme pas l’état réel du moteur.</p></section>
+
+<section id="c14"><span class="num">Cours 14</span><h2>Configurer les volets</h2>
+<p>Si l’avion possède des volets, choisis un interrupteur libre, par exemple SD, et ajoute dans Mixes une voie libre comme CH7, source SD, Weight 100.</p>
+<p>Vérifie les trois positions physiques. Adapte les angles selon la notice avec les poids, une courbe ou les limites appropriées. Slow up / Slow down dans le mix peut ralentir le déplacement. Vérifie les deux volets et l’absence de blocage.</p></section>
+
+<section id="c15"><span class="num">Cours 15</span><h2>Configurer le train rentrant</h2>
+<p>Affecte une voie libre, par exemple CH8, à un interrupteur deux positions dans Mixes. Vérifie le sens et les positions selon le mécanisme de train.</p>
+<p>Teste l’avion soutenu pour qu’il ne tombe pas pendant la rétraction. Utilise une alimentation adaptée aux servos et au train.</p></section>
+
+<section id="c16"><span class="num">Cours 16</span><h2>Cas particulier des élevons</h2>
+<p>Pour une aile volante, les deux gouvernes combinent profondeur et ailerons. Exemple de mixage à adapter au montage.</p>
+<table><tr><th>Voie</th><th>Source</th><th>Weight</th></tr><tr><td>CH1</td><td>I Ele</td><td>50</td></tr><tr><td>CH1</td><td>I Ail</td><td>50</td></tr><tr><td>CH2</td><td>I Ele</td><td>50</td></tr><tr><td>CH2</td><td>I Ail</td><td>−50</td></tr></table>
+<p>Remplace les anciens mixages de ces voies. Adapte les signes et le sens des servos. Profondeur tirée, les deux élevons doivent monter. Pour un roulis à droite, l’élevon droit monte et le gauche descend.</p></section>
+
+<section id="c17"><span class="num">Cours 17</span><h2>Configurer le failsafe</h2>
+<p>Le failsafe détermine le comportement en cas de perte de liaison. Le moteur doit s’arrêter et les gouvernes doivent prendre le comportement adapté à l’avion.</p>
+<p>Les options varient selon le protocole. Sur certains récepteurs PWM ELRS, configure les positions de failsafe dans les paramètres du récepteur. Ne suppose pas qu’un réglage dans la radio est automatiquement appliqué.</p>
+<aside class="warn">Teste la perte de liaison au sol, sans hélice, suivant la procédure du fabricant. Vérifie l’arrêt moteur réel et le comportement lors du retour de liaison.</aside>
+<p><a href="https://www.expresslrs.org/2.0/hardware/pwm-receivers/">Documentation des récepteurs PWM ELRS</a></p></section>
+
+<section id="c18"><span class="num">Cours 18</span><h2>Ajouter un chronomètre</h2>
+<p>Dans <b>Model Setup → Timer 1</b>, configure par exemple un compte à rebours de 6:00 avec un mode lié aux gaz. Choisis Persistent OFF si tu veux repartir de zéro au rechargement du modèle.</p>
+<p>Adapte la durée à la batterie et à la consommation mesurée. Vérifie le déclenchement et l’arrêt du chronomètre au sol.</p></section>
+
+<section id="c19"><span class="num">Cours 19</span><h2>Configurer la télémétrie</h2>
+<ol><li>Connecte le récepteur.</li><li>Ouvre Model → Telemetry.</li><li>Lance Discover new sensors.</li><li>Attends l’apparition des capteurs puis arrête la découverte.</li><li>Ajoute les valeurs utiles à l’écran principal.</li></ol>
+<p>Selon le matériel, tu peux afficher la qualité de liaison, la tension du récepteur ou la tension de la batterie de propulsion. Vérifie la source de chaque mesure avant de régler une alarme adaptée à la chimie et au nombre de cellules.</p></section>
+
+<section id="c20"><span class="num">Cours 20</span><h2>Liste avant vol</h2>
+<p>Coche les contrôles au fur et à mesure. Les essais électriques se font sans hélice.</p>
+<div id="checks"></div><button onclick="document.querySelectorAll('#checks input').forEach(x=>x.checked=false)">Effacer les coches</button>
+</section>
+
+<section id="recap"><span class="num">Fiche pratique</span><h2>Récapitulatif TX15</h2>
+<table><tr><th>Interrupteur</th><th>Fonction proposée</th></tr><tr><td>SA / SB</td><td>Libres</td></tr><tr><td>SC</td><td>Rates</td></tr><tr><td>SD</td><td>Volets</td></tr><tr><td>SE</td><td>Coupure moteur</td></tr><tr><td>SF</td><td>Préarmement</td></tr></table>
+<table><tr><th>Condition</th><th>Rôle</th></tr><tr><td>L01</td><td>SF↓ ET SE↓</td></tr><tr><td>L02</td><td>Autorisation mémorisée</td></tr><tr><td>!L02</td><td>Override des gaz à −100</td></tr></table>
+<aside>Ce montage suppose un variateur commandé directement par la voie des gaz. Pour un contrôleur de vol, un moteur thermique ou une autre commande moteur, adapte la coupure au matériel.</aside>
+<h3>Références</h3><ul><li><a href="https://manual.edgetx.org/color-radios/model-settings">Manuel EdgeTX – paramètres du modèle</a></li><li><a href="https://manual.edgetx.org/color-radios/model-settings/inputs-mixes-and-outputs">Inputs, Mixes et Outputs</a></li><li><a href="https://manual.edgetx.org/color-radios/model-settings/logical-switches">Logical Switches</a></li><li><a href="https://manual.edgetx.org/color-radios/model-settings/special-functions">Special Functions</a></li><li><a href="https://manual.edgetx.org/v2.11/edgetx-how-to/advanced-audio-features">Guide audio</a></li></ul></section>
+</main></div>
+<footer>Guide pratique TX15 / EdgeTX · Avion RC classique</footer>
+<script>
+const toc=document.getElementById('toc');
+document.querySelectorAll('main section').forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=(s.querySelector('.num').textContent+' · '+s.querySelector('h2').textContent);toc.appendChild(a)});
+const groups={'Radio':['Bon modèle sélectionné','SE en coupure, gaz au minimum et SF au repos','Liaison radio et failsafe vérifiés'],'Gouvernes':['Ailerons dans le bon sens','Profondeur et dérive dans le bon sens','Débattements conformes, aucun servo ne force'],'Moteur':['Coupure SE fonctionnelle','Préarmement SF et réinitialisation vérifiés','Aucun démarrage pendant la coupure'],'Avion':['Centre de gravité conforme à la notice','Batterie, tringleries et guignols sécurisés','Hélice et fixation contrôlées avant vol','Test de portée effectué selon le fabricant']};
+for(const [group,items] of Object.entries(groups)){const h=document.createElement('h3');h.textContent=group;document.getElementById('checks').appendChild(h);for(const item of items){const l=document.createElement('label');l.className='check';const c=document.createElement('input');c.type='checkbox';l.append(c,document.createTextNode(item));document.getElementById('checks').appendChild(l)}}
+</script>
+</body></html>
